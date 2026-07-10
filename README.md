@@ -14,7 +14,7 @@ This notebook was reviewed and merged into the c4dynamics framework's public doc
 
 It is built on the framework's `rigidbody` state-vector API and serves as a reference for simulating cascade flight control on your own vehicle parameters. This repository is the development home of that example, and the notebook is fully self-contained: it fetches the published supporting module directly from the c4dynamics repository at runtime, so the code you run is exactly the code that was reviewed and published.
 
-The controller was first developed and validated in MATLAB/Simulink using user-defined function blocks, then ported to Python on the c4dynamics API: the same architecture running on two independent toolchains. <!-- TODO: add MATLAB/Simulink repo link -->
+The controller was first developed and validated in MATLAB/Simulink using user-defined function blocks, then ported to Python on the c4dynamics API: the same architecture running on two independent toolchains ([MATLAB/Simulink implementation](https://github.com/usama-k-mech/quadcopter-cascade-pid-MATLAB-Simulink)).
 
 ---
 
@@ -81,9 +81,9 @@ Published figure-8 phase metrics (8 m x 4 m trajectory, omega = 0.1 rad/s):
 The plant and controller from this published example are the foundation of a larger GNC portfolio:
 
 - **Feedback linearization + qLPV-MPC**: model-based control on the same trajectory class, millimeter-level RMSE with a DARE stability certificate ([quadrotor-feedback-linearization-lpv-mpc](https://github.com/usama-k-mech/quadrotor-feedback-linearization-lpv-mpc))
-- **Closed-loop EKF GNC**: this same plant and controller flown entirely on 12-state EKF estimates, verified statistically consistent (NEES) <!-- TODO: add repo link -->
+- **Closed-loop EKF GNC**: this same plant and controller flown entirely on 12-state EKF estimates, verified statistically consistent (NEES) ([quadrotor-cascade-pid-ekf](https://github.com/usama-k-mech/quadrotor-cascade-pid-ekf))
 - **Informed RRT\* + cascade PID**: this controller tracking planned collision-free paths ([quadrotor-rrt-pid](https://github.com/usama-k-mech/quadrotor-rrt-pid))
-- **MATLAB/Simulink implementation**: the original version of this controller <!-- TODO: add repo link -->
+- **MATLAB/Simulink implementation**: the original version of this controller ([quadcopter-cascade-pid-MATLAB-Simulink](https://github.com/usama-k-mech/quadcopter-cascade-pid-MATLAB-Simulink))
 
 ---
 
