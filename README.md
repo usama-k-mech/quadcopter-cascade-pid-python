@@ -47,8 +47,8 @@ Published figure-8 phase metrics (8 m x 4 m trajectory, omega = 0.1 rad/s):
 | Metric | Value | Context |
 |--------|-------|---------|
 | RMSE X | 0.199 m | 5.0% of the 4 m X amplitude |
-| RMSE Y | 0.383 m | 19.2% of the 2 m Y amplitude; see note below |
-| RMSE Z | 0.002 m | 0.14% of altitude; max deviation 2.53 cm |
+| RMSE Y | 0.1861 m | 9.3% of the 2 m Y amplitude; see note below |
+| RMSE Z | 0.007 m | 0.14% of altitude; max deviation 8.42 cm |
 
 **Why Y tracks worse than X:** in a Lissajous figure-8, y(t) = B sin(2wt) runs at twice the frequency of x(t) = A sin(wt), demanding four times the acceleration relative to its amplitude. It is the structurally hardest axis for a fixed-gain PID with simple velocity feedforward; the X and Z results confirm the tuning itself is sound. Closing this gap is exactly what motivates the model-based controllers in my companion repositories (exact feedback linearization with full acceleration feedforward, and qLPV-MPC), which bring figure-8 position RMSE down to millimeters on the same class of plant.
 
